@@ -1,11 +1,11 @@
-```html id="k7m2vx"
+```html id="u8n4wp"
 <!DOCTYPE html>
 <html lang="hu">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 
-<title>Adjective or Adverb?</title>
+<title>Milyen? vagy Hogyan?</title>
 
 <style>
 
@@ -48,7 +48,8 @@ h1{
     background:#f7f9ff;
     padding:12px;
     border-radius:12px;
-    font-size:18px;
+    font-size:20px;
+    text-align:center;
 }
 
 .sentence{
@@ -61,7 +62,7 @@ h1{
 
 .question{
     margin-top:25px;
-    font-size:22px;
+    font-size:24px;
     text-align:center;
     font-weight:bold;
 }
@@ -74,7 +75,7 @@ button{
     border-radius:12px;
     background:#4f8cff;
     color:white;
-    font-size:18px;
+    font-size:20px;
     cursor:pointer;
     transition:0.2s;
 }
@@ -111,6 +112,7 @@ button:hover{
 .explanation{
     margin-top:15px;
     line-height:1.6;
+    font-size:18px;
 }
 
 .next-btn{
@@ -131,14 +133,22 @@ button:hover{
 
 <div class="card">
 
-<h1>Adjective or Adverb?</h1>
+<h1>Milyen? vagy Hogyan?</h1>
 
 <div class="instructions">
-Choose if the missing word answers:
+
+Choose the correct word.
+
 <br><br>
-<b>Milyen?</b> → adjective
+
+<b>Milyen?</b>
+→ adjective
+
 <br>
-<b>Hogyan?</b> → adverb
+
+<b>Hogyan?</b>
+→ adverb
+
 </div>
 
 <div class="word-box" id="wordBox"></div>
@@ -146,7 +156,7 @@ Choose if the missing word answers:
 <div class="sentence" id="sentence"></div>
 
 <div class="question">
-"Milyen?" or "Hogyan?"
+Choose the correct word:
 </div>
 
 <div id="buttons"></div>
@@ -176,121 +186,106 @@ const sentences = [
 {
 sentence:"The turtle walks ___ .",
 correct:"slowly",
-type:"adverb",
 pair:["slow","slowly"],
-explanation:"We use an adverb to describe the verb walks."
+explanation:"Walks = Hogyan?"
 },
 
 {
 sentence:"My grandmother is very ___ .",
 correct:"slow",
-type:"adjective",
 pair:["slow","slowly"],
-explanation:"We use an adjective after is."
+explanation:"Grandmother = Milyen?"
 },
 
 {
 sentence:"The children are very ___ today.",
 correct:"happy",
-type:"adjective",
 pair:["happy","happily"],
-explanation:"We use an adjective after are."
+explanation:"Children = Milyen?"
 },
 
 {
 sentence:"The students worked ___ in the library.",
 correct:"quietly",
-type:"adverb",
 pair:["quiet","quietly"],
-explanation:"We use an adverb to describe worked."
+explanation:"Worked = Hogyan?"
 },
 
 {
 sentence:"Please drive ___ .",
 correct:"carefully",
-type:"adverb",
 pair:["careful","carefully"],
-explanation:"We use an adverb to describe drive."
+explanation:"Drive = Hogyan?"
 },
 
 {
 sentence:"This picture is very ___ .",
 correct:"beautiful",
-type:"adjective",
 pair:["beautiful","beautifully"],
-explanation:"We use an adjective after is."
+explanation:"Picture = Milyen?"
 },
 
 {
 sentence:"My little sister can draw very ___ .",
 correct:"beautifully",
-type:"adverb",
 pair:["beautiful","beautifully"],
-explanation:"We use an adverb to describe draw."
+explanation:"Draw = Hogyan?"
 },
 
 {
 sentence:"English is ___ for me.",
 correct:"easy",
-type:"adjective",
 pair:["easy","easily"],
-explanation:"We use an adjective after is."
+explanation:"English = Milyen?"
 },
 
 {
 sentence:"The boy answered the question ___ .",
 correct:"easily",
-type:"adverb",
 pair:["easy","easily"],
-explanation:"We use an adverb to describe answered."
+explanation:"Answered = Hogyan?"
 },
 
 {
 sentence:"He speaks French very ___ .",
 correct:"well",
-type:"adverb",
 pair:["good","well"],
-explanation:"Well is the adverb form of good."
+explanation:"Speaks = Hogyan?"
 },
 
 {
 sentence:"The pizza smells ___ .",
 correct:"good",
-type:"adjective",
 pair:["good","well"],
-explanation:"We use an adjective after smells."
+explanation:"Pizza = Milyen?"
 },
 
 {
 sentence:"The cheetah can run very ___ .",
 correct:"fast",
-type:"adverb",
 pair:["fast","fast"],
-explanation:"Fast is both an adjective and an adverb."
+explanation:"Run = Hogyan?"
 },
 
 {
 sentence:"This computer is really ___ .",
 correct:"fast",
-type:"adjective",
 pair:["fast","fast"],
-explanation:"Fast is an adjective here."
+explanation:"Computer = Milyen?"
 },
 
 {
 sentence:"My father works very ___ .",
 correct:"hard",
-type:"adverb",
 pair:["hard","hard"],
-explanation:"Hard is the correct adverb here."
+explanation:"Works = Hogyan?"
 },
 
 {
 sentence:"Math is ___ for many students.",
 correct:"hard",
-type:"adjective",
 pair:["hard","hard"],
-explanation:"Hard is an adjective here."
+explanation:"Math = Milyen?"
 }
 
 ];
@@ -309,16 +304,16 @@ function generateSentence(){
         currentSentence.sentence;
 
     document.getElementById("wordBox").innerHTML =
-        `<b>Words:</b> ${currentSentence.pair[0]} / ${currentSentence.pair[1]}`;
+        `<b>${currentSentence.pair[0]}</b> or <b>${currentSentence.pair[1]}</b>?`;
 
     document.getElementById("buttons").innerHTML = `
 
-        <button onclick="checkType('adjective')">
-            Milyen?
+        <button onclick="checkAnswer('${currentSentence.pair[0]}')">
+            ${currentSentence.pair[0]}
         </button>
 
-        <button onclick="checkType('adverb')">
-            Hogyan?
+        <button onclick="checkAnswer('${currentSentence.pair[1]}')">
+            ${currentSentence.pair[1]}
         </button>
 
     `;
@@ -330,14 +325,14 @@ function generateSentence(){
         "none";
 }
 
-function checkType(type){
+function checkAnswer(answer){
 
     const resultBox =
         document.getElementById("resultBox");
 
     resultBox.style.display = "block";
 
-    if(type === currentSentence.type){
+    if(answer === currentSentence.correct){
 
         resultBox.innerHTML = `
 
