@@ -1,11 +1,11 @@
-```html id="m7k2pa"
+```html id="k7m2vx"
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hu">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 
-<title>Adjectives or Adverbs?</title>
+<title>Adjective or Adverb?</title>
 
 <style>
 
@@ -43,6 +43,14 @@ h1{
     line-height:1.6;
 }
 
+.word-box{
+    margin-top:20px;
+    background:#f7f9ff;
+    padding:12px;
+    border-radius:12px;
+    font-size:18px;
+}
+
 .sentence{
     margin-top:30px;
     font-size:28px;
@@ -53,7 +61,9 @@ h1{
 
 .question{
     margin-top:25px;
-    font-size:20px;
+    font-size:22px;
+    text-align:center;
+    font-weight:bold;
 }
 
 button{
@@ -111,14 +121,6 @@ button:hover{
     background:#1f8a4d;
 }
 
-.word-box{
-    margin-top:20px;
-    background:#f7f9ff;
-    padding:12px;
-    border-radius:12px;
-    font-size:18px;
-}
-
 </style>
 
 </head>
@@ -132,7 +134,11 @@ button:hover{
 <h1>Adjective or Adverb?</h1>
 
 <div class="instructions">
-Choose the correct word to complete the sentence.
+Choose if the missing word answers:
+<br><br>
+<b>Milyen?</b> → adjective
+<br>
+<b>Hogyan?</b> → adverb
 </div>
 
 <div class="word-box" id="wordBox"></div>
@@ -140,7 +146,7 @@ Choose the correct word to complete the sentence.
 <div class="sentence" id="sentence"></div>
 
 <div class="question">
-Which word is correct?
+"Milyen?" or "Hogyan?"
 </div>
 
 <div id="buttons"></div>
@@ -165,147 +171,154 @@ Next sentence
 
 <script>
 
-const wordPairs = [
+const sentences = [
 
 {
-adj:"slow",
-adv:"slowly"
+sentence:"The turtle walks ___ .",
+correct:"slowly",
+type:"adverb",
+pair:["slow","slowly"],
+explanation:"We use an adverb to describe the verb walks."
 },
 
 {
-adj:"happy",
-adv:"happily"
+sentence:"My grandmother is very ___ .",
+correct:"slow",
+type:"adjective",
+pair:["slow","slowly"],
+explanation:"We use an adjective after is."
 },
 
 {
-adj:"quiet",
-adv:"quietly"
+sentence:"The children are very ___ today.",
+correct:"happy",
+type:"adjective",
+pair:["happy","happily"],
+explanation:"We use an adjective after are."
 },
 
 {
-adj:"careful",
-adv:"carefully"
+sentence:"The students worked ___ in the library.",
+correct:"quietly",
+type:"adverb",
+pair:["quiet","quietly"],
+explanation:"We use an adverb to describe worked."
 },
 
 {
-adj:"beautiful",
-adv:"beautifully"
+sentence:"Please drive ___ .",
+correct:"carefully",
+type:"adverb",
+pair:["careful","carefully"],
+explanation:"We use an adverb to describe drive."
 },
 
 {
-adj:"easy",
-adv:"easily"
+sentence:"This picture is very ___ .",
+correct:"beautiful",
+type:"adjective",
+pair:["beautiful","beautifully"],
+explanation:"We use an adjective after is."
 },
 
 {
-adj:"bad",
-adv:"badly"
+sentence:"My little sister can draw very ___ .",
+correct:"beautifully",
+type:"adverb",
+pair:["beautiful","beautifully"],
+explanation:"We use an adverb to describe draw."
 },
 
 {
-adj:"good",
-adv:"well"
+sentence:"English is ___ for me.",
+correct:"easy",
+type:"adjective",
+pair:["easy","easily"],
+explanation:"We use an adjective after is."
 },
 
 {
-adj:"fast",
-adv:"fast"
+sentence:"The boy answered the question ___ .",
+correct:"easily",
+type:"adverb",
+pair:["easy","easily"],
+explanation:"We use an adverb to describe answered."
 },
 
 {
-adj:"hard",
-adv:"hard"
+sentence:"He speaks French very ___ .",
+correct:"well",
+type:"adverb",
+pair:["good","well"],
+explanation:"Well is the adverb form of good."
+},
+
+{
+sentence:"The pizza smells ___ .",
+correct:"good",
+type:"adjective",
+pair:["good","well"],
+explanation:"We use an adjective after smells."
+},
+
+{
+sentence:"The cheetah can run very ___ .",
+correct:"fast",
+type:"adverb",
+pair:["fast","fast"],
+explanation:"Fast is both an adjective and an adverb."
+},
+
+{
+sentence:"This computer is really ___ .",
+correct:"fast",
+type:"adjective",
+pair:["fast","fast"],
+explanation:"Fast is an adjective here."
+},
+
+{
+sentence:"My father works very ___ .",
+correct:"hard",
+type:"adverb",
+pair:["hard","hard"],
+explanation:"Hard is the correct adverb here."
+},
+
+{
+sentence:"Math is ___ for many students.",
+correct:"hard",
+type:"adjective",
+pair:["hard","hard"],
+explanation:"Hard is an adjective here."
 }
 
 ];
 
-const adjectiveTemplates = [
+let currentSentence = {};
 
-"{subject} is very ___ today.",
-"The test is ___ .",
-"This book is ___ .",
-"Our teacher is ___ .",
-"The dog looks ___ .",
-"The food is ___ .",
-"My brother is ___ .",
-"The game was ___ ."
-
-];
-
-const adverbTemplates = [
-
-"{subject} sings ___ .",
-"We speak English ___ .",
-"The boy runs ___ .",
-"My dad drives ___ .",
-"She studies ___ .",
-"They worked ___ .",
-"The baby sleeps ___ .",
-"He answered the question ___ ."
-
-];
-
-const subjects = [
-"She",
-"He",
-"My sister",
-"The girl",
-"Our teacher",
-"The cat",
-"The boy",
-"My friend"
-];
-
-let currentCorrect = "";
-let currentSentence = "";
-
-function randomItem(array){
-    return array[Math.floor(Math.random() * array.length)];
+function randomSentence(){
+    return sentences[Math.floor(Math.random()*sentences.length)];
 }
 
 function generateSentence(){
 
-    const pair = randomItem(wordPairs);
-
-    const isAdjective = Math.random() < 0.5;
-
-    let template;
-
-    if(isAdjective){
-
-        template = randomItem(adjectiveTemplates);
-
-        currentCorrect = pair.adj;
-
-    } else {
-
-        template = randomItem(adverbTemplates);
-
-        currentCorrect = pair.adv;
-    }
-
-    const subject = randomItem(subjects);
-
-    currentSentence =
-        template.replace("{subject}", subject);
+    currentSentence = randomSentence();
 
     document.getElementById("sentence").innerText =
-        currentSentence;
+        currentSentence.sentence;
 
     document.getElementById("wordBox").innerHTML =
-        `<b>Words:</b> ${pair.adj} / ${pair.adv}`;
+        `<b>Words:</b> ${currentSentence.pair[0]} / ${currentSentence.pair[1]}`;
 
-    const buttonsDiv =
-        document.getElementById("buttons");
+    document.getElementById("buttons").innerHTML = `
 
-    buttonsDiv.innerHTML = `
-
-        <button onclick="checkAnswer('${pair.adj}')">
-            ${pair.adj}
+        <button onclick="checkType('adjective')">
+            Milyen?
         </button>
 
-        <button onclick="checkAnswer('${pair.adv}')">
-            ${pair.adv}
+        <button onclick="checkType('adverb')">
+            Hogyan?
         </button>
 
     `;
@@ -317,14 +330,14 @@ function generateSentence(){
         "none";
 }
 
-function checkAnswer(answer){
+function checkType(type){
 
     const resultBox =
         document.getElementById("resultBox");
 
     resultBox.style.display = "block";
 
-    if(answer === currentCorrect){
+    if(type === currentSentence.type){
 
         resultBox.innerHTML = `
 
@@ -333,11 +346,11 @@ function checkAnswer(answer){
             </div>
 
             <div class="solution">
-                ${currentSentence.replace("___", currentCorrect)}
+                ${currentSentence.sentence.replace("___", currentSentence.correct)}
             </div>
 
             <div class="explanation">
-                Correct answer: <b>${currentCorrect}</b>
+                ${currentSentence.explanation}
             </div>
 
         `;
@@ -351,11 +364,11 @@ function checkAnswer(answer){
             </div>
 
             <div class="solution">
-                ${currentSentence.replace("___", currentCorrect)}
+                ${currentSentence.sentence.replace("___", currentSentence.correct)}
             </div>
 
             <div class="explanation">
-                Correct answer: <b>${currentCorrect}</b>
+                ${currentSentence.explanation}
             </div>
 
         `;
